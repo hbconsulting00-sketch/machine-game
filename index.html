@@ -161,7 +161,7 @@ canvas#wheel-canvas{width:420px;height:420px;cursor:pointer;display:block}
     <img id="q-img" src="" alt="">
     <div class="opts" id="opts"></div>
     <div id="answer-count">0 שחקנים ענו</div>
-    <button id="reveal-btn" onclick="window.revealAnswer()" disabled>✅ חשוף תשובה</button>
+    <button id="reveal-btn" onclick="window.revealAnswer()">✅ חשוף תשובה</button>
     <div id="expl-box"></div>
     <button id="next-btn" onclick="window.nextQuestion()">← המשך למשחק</button>
   </div>
@@ -355,7 +355,7 @@ function renderQuestion(q){
   document.getElementById('expl-box').style.display='none';
   document.getElementById('next-btn').style.display='none';
   document.getElementById('reveal-btn').style.display='block';
-  document.getElementById('reveal-btn').disabled=true;
+  document.getElementById('reveal-btn').disabled=false;
   document.getElementById('answer-count').textContent='0 שחקנים ענו';
   const opts=document.getElementById('opts');
   opts.innerHTML='';
@@ -374,7 +374,7 @@ function updateAnswerCount(){
   const n=Object.keys(answers).length;
   const total=Object.keys(players).length;
   document.getElementById('answer-count').textContent=n+' מתוך '+total+' ענו';
-  if(n>0) document.getElementById('reveal-btn').disabled=false;
+  // reveal button always enabled — host decides when to reveal
 }
 
 function startTimer(){
